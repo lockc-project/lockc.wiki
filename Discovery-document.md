@@ -32,6 +32,10 @@ The goal of enclave is to provide an access control security mechanism for secur
 
 ## Landlock
 
+### Misconceptions / outdated information
+
 # Which of technology above to use
 
 # Design of enclave
+
+## OCI hook
