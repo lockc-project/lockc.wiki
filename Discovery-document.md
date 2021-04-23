@@ -16,6 +16,27 @@ The goal of enclave is to provide an access control security mechanism for secur
 
 ## Access to the host rootfs
 
+Without any LSM or additional security layer, it's possible to run a container having simple access to the host filesystem. It doesn't even have to be privileged.
+
+```
+❯ docker run --rm -v /:/rootfs -ti opensuse/tumbleweed:latest bash
+[sudo] password for root: 
+cf12e176e521:/ # chroot /rootfs
+sh-5.1# echo "pwned" > pwned
+sh-5.1# cat pwned 
+pwned
+sh-5.1# ps aux
+USER       PID %CPU %MEM    VSZ   RSS TTY      STAT START   TIME COMMAND
+root         1  0.3  0.0 168976 13616 ?        Ss   15:23   0:01 /usr/lib/systemd/systemd --switched-root --system --deserialize 30
+root         2  0.0  0.0      0     0 ?        S    15:23   0:00 [kthreadd]
+root         3  0.0  0.0      0     0 ?        I<   15:23   0:00 [rcu_gp]
+root         4  0.0  0.0      0     0 ?        I<   15:23   0:00 [rcu_par_gp]
+root         6  0.0  0.0      0     0 ?        I<   15:23   0:00 [kworker/0:0H-events_highpri]
+root         7  0.0  0.0      0     0 ?        I    15:23   0:00 [kworker/0:1-events]
+root         8  0.0  0.0      0     0 ?        I    15:23   0:00 [kworker/u32:0-kcryptd/254:0]
+[...]
+```
+
 ## Devices
 
 ## Kernel filesystems
