@@ -60,6 +60,8 @@ Kernel filesystems (`/sys`, `/sys/fs`, `/proc/sys`) are usually not namespaced a
 
 * Policies defined through a flat configuration file, by root
 
+### What would have to be improved (to be useful for enclave)
+
 ## SELinux
 
 ### Overview
@@ -73,6 +75,8 @@ Kernel filesystems (`/sys`, `/sys/fs`, `/proc/sys`) are usually not namespaced a
 ### Cons
 
 * Policies are enabled, disabled, managed by root
+
+### What would have to be improved (to be useful for enclave)
 
 ## Landlock
 
@@ -94,6 +98,11 @@ The following points are outdated:
 ### Cons
 
 * limited set of features
+  * nowadays it supports only filesystem sandboxing
+
+### What would have to be improved (to be useful for enclave)
+
+* covering more LSM hooks and use cases
 
 # Which of technology above to use
 
