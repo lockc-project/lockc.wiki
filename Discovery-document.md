@@ -13,7 +13,7 @@ The goal of enclave is to provide an access control security mechanism for secur
 
 # Container attack vectors
 
-## Escaping the container
+## Access to the host rootfs
 
 ## Devices
 
@@ -30,7 +30,6 @@ The goal of enclave is to provide an access control security mechanism for secur
 ## SELinux
 
 ## Landlock
-
 
 # Which of technology above to use
 
