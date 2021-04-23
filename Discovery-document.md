@@ -28,11 +28,46 @@ The goal of enclave is to provide an access control security mechanism for secur
 
 ## AppArmor
 
+### Overview
+
+### Pros
+
+### Cons
+
+* Policies defined through a flat configuration file, by root
+
 ## SELinux
+
+### Overview
+
+### Pros
+
+* Addresses many attack vectors
+  * Access to the host rootfs
+
+### Cons
+
+* Policies are enabled, disabled, managed by root
 
 ## Landlock
 
+### Overview
+
 ### Misconceptions / outdated information
+
+There are few presentations about Landlock which predate [the last version (v34) of the initial Landlock patchset which got into linux-next](https://lore.kernel.org/lkml/20210422154123.13086-1-mic@digikod.net/).
+
+The following points are outdated:
+
+* Lanclock **does not** use BPF in any way. That was the initial plan, but it's not a case in the final implementation.
+
+### Pros
+
+* fully unprivileged, regular users can define sandboxes for processes they want to run
+
+### Cons
+
+* limited set of features
 
 # Which of technology above to use
 
