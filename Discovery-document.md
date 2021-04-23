@@ -20,7 +20,6 @@ Without any LSM or additional security layer, it's possible to run a container h
 
 ```
 ❯ docker run --rm -v /:/rootfs -ti opensuse/tumbleweed:latest bash
-[sudo] password for root: 
 cf12e176e521:/ # chroot /rootfs
 sh-5.1# echo "pwned" > pwned
 sh-5.1# cat pwned 
