@@ -54,6 +54,8 @@ Kernel filesystems (`/sys`, `/sys/fs`, `/proc/sys`) are usually not namespaced a
 
 ### Pros
 
+* Trusted by Ubuntu and (open)SUSE users
+
 ### Cons
 
 * Policies defined through a flat configuration file, by root
@@ -66,6 +68,7 @@ Kernel filesystems (`/sys`, `/sys/fs`, `/proc/sys`) are usually not namespaced a
 
 * Addresses many attack vectors
   * Access to the host rootfs
+* Trusted by Red Hat and Fedora users
 
 ### Cons
 
@@ -86,6 +89,7 @@ The following points are outdated:
 ### Pros
 
 * fully unprivileged, regular users can define sandboxes for processes they want to run
+* has a library (experimental) which allows to write programs which sandbox themselves - https://github.com/landlock-lsm/rust-landlock
 
 ### Cons
 
@@ -95,4 +99,10 @@ The following points are outdated:
 
 # Design of enclave
 
+Enclave is supposed to be a set of tools for hardening containers
+
 ## OCI hook
+
+OCI hooks allow to run programs which run before running the container (`prestart`) and after it stopped (`poststop`).
+
+That mechanism could be used to create the enclave-oci-hook program which enforces policies... (?)
