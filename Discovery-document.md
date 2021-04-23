@@ -40,6 +40,8 @@ root         8  0.0  0.0      0     0 ?        I    15:23   0:00 [kworker/u32:0-
 
 ## Kernel filesystems
 
+Kernel filesystems (`/sys`, `/sys/fs`, `/proc/sys`) are usually not namespaced and they expose all the information to the container.
+
 ## Kernel modules
 
 ## Root access
