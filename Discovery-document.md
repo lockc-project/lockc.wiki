@@ -8,6 +8,7 @@ The goal of enclave is to provide an access control security mechanism for secur
   * it's designed for containers (non-containerized applications are not the area of interest)
   * it can be managed through Kubernetes
 * runtime-agnostic - it should not depend on the particular container runtime (containerd, cri-o, docker, podman)
+* unprivileged - should allow to harden rootless containers without root privileges, users running rootless containers should be able to secure them themselves
 * Linux distribution-agnostic - it should not depend on any specific Linux distribution, should be easy to install and use on any distribution
 * can be modified on demand, possibly from the point of view of Kubernetes operator through Kubernetes API
 
