@@ -94,6 +94,7 @@ The following points are outdated:
 
 * fully unprivileged, regular users can define sandboxes for processes they want to run
 * has a library (experimental) which allows to write programs which sandbox themselves - https://github.com/landlock-lsm/rust-landlock
+* contrary to the other LSMs, does not leak more information than the loader process can legitimately have access to (metadata inference is minimized)
 
 ### Cons
 
