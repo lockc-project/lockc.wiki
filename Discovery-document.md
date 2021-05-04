@@ -95,6 +95,8 @@ It exposes LSM hooks directly to the userspace.
 
 ### Overview
 
+Landlock is an unprivileged access control system which allows to restrict ambient rights by an user to a process and all its children.
+
 ### Misconceptions / outdated information
 
 There are few presentations about Landlock which predate [the last version (v34) of the initial Landlock patchset which got into linux-next](https://lore.kernel.org/lkml/20210422154123.13086-1-mic@digikod.net/).
