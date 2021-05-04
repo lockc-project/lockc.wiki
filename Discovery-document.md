@@ -106,6 +106,7 @@ The following points are outdated:
 
 * limited set of features
   * nowadays it supports only filesystem sandboxing
+* it's only DAC, it's focused only on defining the sandbox by the user running the process, it doesn't allow to restrict that user's decisions, it doesn't handle MAC or audit
 
 ### What would have to be improved (to be useful for enclave)
 
