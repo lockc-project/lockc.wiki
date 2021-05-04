@@ -68,6 +68,7 @@ Kernel filesystems (`/sys`, `/sys/fs`, `/proc/sys`) are usually not namespaced a
 
 ### Pros
 
+* Audit and MAC
 * Addresses many attack vectors
   * Access to the host rootfs
 * Trusted by Red Hat and Fedora users
