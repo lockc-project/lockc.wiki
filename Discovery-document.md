@@ -82,6 +82,12 @@ Kernel filesystems (`/sys`, `/sys/fs`, `/proc/sys`) are usually not namespaced a
 
 ### Overview
 
+### Pros
+
+### Cons
+
+* https://lore.kernel.org/lkml/813cedde-8ed7-2d3b-883d-909efa978d41@digikod.net/
+
 It exposes LSM hooks directly to the userspace.
 
 ## Landlock
