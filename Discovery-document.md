@@ -104,6 +104,7 @@ The following points are outdated:
 * Landlock **does not** use BPF in any way. That was the initial plan, but it's not a case in the final implementation. The last patchset version which tried to use eBPF is [v13](https://lore.kernel.org/lkml/20191104172146.30797-1-mic@digikod.net/), the first patchset dropping its usage is [v14](https://lore.kernel.org/lkml/20200224160215.4136-1-mic@digikod.net/). Reasona behind that decision are:
   * Landlock is unpriviliged, so it would require the feature of unprivileged eBPF, which didn't end up being an approved idea
   * lack of agreement between Landlock and KRSI, they ended up as separate subprojects
+    * KRSI allows to write eBPF programs attached to LSM hooks, it's an exposure of LSM hooks, while Landlock provides its own abstraction and might i.e. leverage multiple LSM hooks per Landlock hook
 
 ### Pros
 
