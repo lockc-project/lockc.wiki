@@ -83,6 +83,8 @@ Kernel filesystems (`/sys`, `/sys/fs`, `/proc/sys`) are usually not namespaced a
 
 ### Overview
 
+KRSI's goal is to provide a unified API to flexibly configure auditing and (mitigation based on the audited data). It allows to write BPF programs attached to LSM hooks.
+
 ### Pros
 
 ### Cons
