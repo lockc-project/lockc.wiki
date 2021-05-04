@@ -88,7 +88,7 @@ There are few presentations about Landlock which predate [the last version (v34)
 
 The following points are outdated:
 
-* Lanclock **does not** use BPF in any way. That was the initial plan, but it's not a case in the final implementation. The last patchset version which tried to use eBPF is [v13](https://lore.kernel.org/lkml/20191104172146.30797-1-mic@digikod.net/), the first patchset dropping its usage is [v14](https://lore.kernel.org/lkml/20200224160215.4136-1-mic@digikod.net/).
+* Lanclock **does not** use BPF in any way. That was the initial plan, but it's not a case in the final implementation. The last patchset version which tried to use eBPF is [v13](https://lore.kernel.org/lkml/20191104172146.30797-1-mic@digikod.net/), the first patchset dropping its usage is [v14](https://lore.kernel.org/lkml/20200224160215.4136-1-mic@digikod.net/). The main reason behind that decision is the fact that Landlock would require unprivileged BPF, which didn't end up being an approved idea.
 
 ### Pros
 
