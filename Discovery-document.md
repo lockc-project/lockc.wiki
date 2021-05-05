@@ -156,6 +156,11 @@ KRSI seems like a good solution for audit and MAC - global set of rules which en
 
 Landlock is good for unprivileged DAC - defining some basic rules before running container and optionally letting users to define per-application rules. Mostly against the cases which **user running a container is well aware of**.
 
+# Questions (about how we want to do LSM/security)
+
+* Do and how much we care about MAC, audit and **detecting** new potential threats in comparison to simple DAC (our assumptions what's secure)?
+* Are there any particular SELinux features I missed and are needed?
+
 # Design of enclave
 
 Enclave is supposed to be a set of tools for hardening containers.
@@ -191,3 +196,5 @@ To leverage powers of KRSI focused on the system-wide audit and MAC, we could cr
 # Problems to think about
 
 ## Containers which have to do more than the others
+
+There will be always containers which that are the part of "infra", which have to be privileged and do often "nasty" things directly on the host. How do we differentiate then from the rest?
