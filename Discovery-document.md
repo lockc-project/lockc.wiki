@@ -38,17 +38,23 @@ root         8  0.0  0.0      0     0 ?        I    15:23   0:00 [kworker/u32:0-
 
 ## sysfs
 
-Many sysfs interfaces are not namespaced. Let's take an example of btrfs:
+Kernel filesystems (`/sys`, `/sys/fs`, `/proc/sys`) are usually not namespaced and they expose all the information to the container. Let's take an example of btrfs:
 
 ```
-
+❯ ls /sys/fs/btrfs/
+daa01c76-306f-4f1b-a0cc-a31e557be908  features
+❯ cat /sys/fs/btrfs/daa01c76-306f-4f1b-a0cc-a31e557be908/devices/dm-0/dev
+254:0
+❯ podman run --rm -ti opensuse/tumbleweed:latest bash
+c73ddac2c88d:/ # ls /sys/fs/btrfs/
+daa01c76-306f-4f1b-a0cc-a31e557be908  features
+c73ddac2c88d:/ # cat /sys/fs/btrfs/daa01c76-306f-4f1b-a0cc-a31e557be908/devices/dm-0/dev
+254:0
 ```
+
+There are most likely more cases like that, related to other kernel subsystems. Which proves that to achieve security, it's better to whilelist a set of directories which we're comfortable with mounting to containers, rather to rely only on namespaces.
 
 ## Devices
-
-## Kernel filesystems
-
-Kernel filesystems (`/sys`, `/sys/fs`, `/proc/sys`) are usually not namespaced and they expose all the information to the container.
 
 ## Kernel modules
 
