@@ -8,7 +8,7 @@ The goal of enclave is to provide an access control security mechanism for secur
   * it's designed for containers (non-containerized applications are not the area of interest)
   * it can be managed through Kubernetes
 * runtime-agnostic - it should not depend on the particular container runtime (containerd, cri-o, docker, podman)
-* unprivileged - should allow to harden rootless containers without root privileges, users running rootless containers should be able to secure them themselves
+* (at least partially) unprivileged - should allow to harden rootless containers without root privileges, users running rootless containers should be able to secure them themselves
 * Linux distribution-agnostic - it should not depend on any specific Linux distribution, should be easy to install and use on any distribution
 * can be modified on demand, possibly from the point of view of Kubernetes operator through Kubernetes API
 
@@ -130,6 +130,12 @@ The following points are outdated:
 * covering more LSM hooks and use cases
 
 # Which of technology above to use
+
+In my opinion we should try to leverage the two new LSM-related technologies - KRSI and Landlock. They seem to be kinda competitive, but in fact they cover different use cases.
+
+KRSI seems like a good solution for audit and MAC - global set of rules which ensure that users running applications on the given node are not doing anything malicious, general analysis what's happening in the system. Mostly against the cases which **user running a container didn't think about**.
+
+Landlock is good for unprivileged DAC - defining some basic rules before running container and optionally letting users to define per-application rules. Mostly against the cases which **user running a container is well aware of**.
 
 # Design of enclave
 
