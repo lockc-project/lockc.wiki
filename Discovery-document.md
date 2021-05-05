@@ -198,3 +198,23 @@ To leverage powers of KRSI focused on the system-wide audit and MAC, we could cr
 ## Containers which have to do more than the others
 
 There will be always containers which that are the part of "infra", which have to be privileged and do often "nasty" things directly on the host. How do we differentiate then from the rest?
+
+# TODO
+
+* Figure out what LSM hooks we are interested in, what LSM hooks are triggered by events related to containers, namespaces, cgroups
+* Figure out how to map pods to namespaces or any kind of context which BPF programs receive
+
+* Be able to push and pull policies in a “cloud native” way. distribute policies as OCI artifacts and some component is pulling it and loading it from host.
+* SELinux and app armor - there are operators to policies on the host.
+* Does that mean a CRD for policies?
+  * idk. whats the most secure separation? how much trust do we put in k8s?
+  * really like the approach of kubewarden.
+  * maybe the policy itself IS NOT in k8s, but “what policy to use” is in k8s and k8s fully manages distribution of policy.
+* what we see today for policies is simple:
+  * restricted
+  * unrestricted
+  * trusted
+* so these broad buckets met a lot of use cases.
+* new system/effort being put into 1.22 to replace PSPs. maybe we start there or somehow leverage that? maybe take what the new psp framework policy and do a runtime enforcement of it. is that a decent baseline for the definition of our policy? TODO: michal to get more familiar with this effort. MIGHT BE a terrible idea
+* on question is how KRSI (or whatever)  can do different policy enforcement for different pods .
+* The whole model needs to be that we assign policies to pods. maybe the LSM hook has enough “context” info to do this?
