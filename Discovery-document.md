@@ -97,7 +97,9 @@ It exposes LSM hooks directly to the userspace.
 
 ### Overview
 
-Landlock is an unprivileged access control system which allows to restrict ambient rights by an user to a process and all its children. It defines its own sets of rules, its own abstraction which is defined by the Linux kernel and can be leveraged by the userspace through....
+Landlock is an unprivileged access control system which allows to restrict ambient rights by an user to a process and all its children. It defines its own sets of rules, its own abstraction which is defined by the Linux kernel and can be leveraged by the userspace through a library (currently in C and Rust) or through a process wrapper (a tool in C or Rust which sets Landlock rules and then executes the desired process as its child).
+
+It's supposed to provide a stable API for unprivileged users to harden their applications. It's a simple DAC system.
 
 ### Misconceptions / outdated information
 
@@ -139,10 +141,19 @@ Landlock is good for unprivileged DAC - defining some basic rules before running
 
 # Design of enclave
 
-Enclave is supposed to be a set of tools for hardening containers
+Enclave is supposed to be a set of tools for hardening containers.
 
 ## OCI hook
 
 OCI hooks allow to run programs which run before running the container (`prestart`) and after it stopped (`poststop`).
 
-That mechanism could be used to create the enclave-oci-hook program which enforces policies... (?)
+That mechanism could be used to create the *enclave-oci-hook* program which uses Landlock to apply rules for the containerized processes:
+
+* basic pre-defined rules
+* rules defined by the user
+
+That would leverage only unprivileged DAC.
+
+## Audit & MAC daemon
+
+To leverage powers of KRSI focused on the system-wide audit and MAC, we could create the *enclave-agent* daemon. That daemon could expose an API for system operators wanting to define node-wide or even cluster-wide policies.
