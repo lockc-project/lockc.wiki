@@ -155,6 +155,14 @@ That mechanism could be used to create the *enclave-oci-hook* program which uses
 
 That would leverage only unprivileged DAC.
 
+### Cons
+
+* OCI hooks don't work with containerd.
+
+## runc wrapper
+
+Due to containerd limitation of not supporting OCI hooks, the way of providing Landlock-based DAC would be providing a runc wrapper.
+
 ## Audit & MAC daemon
 
 To leverage powers of KRSI focused on the system-wide audit and MAC, we could create the *enclave-agent* daemon. That daemon could expose an API for system operators wanting to define node-wide (or even Kubernetes cluster-wide) policies.
