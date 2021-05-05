@@ -56,9 +56,9 @@ There are most likely more cases like that, related to other kernel subsystems. 
 
 ## Devices
 
-## Kernel modules
-
 ## Root access
+
+## Summary
 
 # Already existing audit control solutions
 
@@ -68,6 +68,7 @@ There are most likely more cases like that, related to other kernel subsystems. 
 
 ### Pros
 
+* There is already Kubernetes integration (in alpha state)
 * Trusted by Ubuntu and (open)SUSE users
 
 ### Cons
@@ -75,6 +76,8 @@ There are most likely more cases like that, related to other kernel subsystems. 
 * Policies defined through a flat configuration file, by root
 
 ### What would have to be improved (to be useful for enclave)
+
+
 
 ## SELinux
 
