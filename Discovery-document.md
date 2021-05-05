@@ -36,6 +36,14 @@ root         8  0.0  0.0      0     0 ?        I    15:23   0:00 [kworker/u32:0-
 [...]
 ```
 
+## sysfs
+
+Many sysfs interfaces are not namespaced. Let's take an example of btrfs:
+
+```
+
+```
+
 ## Devices
 
 ## Kernel filesystems
