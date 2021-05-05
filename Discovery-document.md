@@ -144,6 +144,11 @@ Landlock is good for unprivileged DAC - defining some basic rules before running
 
 Enclave is supposed to be a set of tools for hardening containers.
 
+They would be split mostly in those two categories:
+
+* unprivileged DAC
+* privileged audit and MAC
+
 ## OCI hook
 
 OCI hooks allow to run programs which run before running the container (`prestart`) and after it stopped (`poststop`).
