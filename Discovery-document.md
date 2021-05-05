@@ -36,6 +36,8 @@ root         8  0.0  0.0      0     0 ?        I    15:23   0:00 [kworker/u32:0-
 [...]
 ```
 
+Access to the whole rootfs is not the only threat. Mounting other directories like `/dev`, `/var` might lead to some kind of "container breakouts" as well.
+
 ## sysfs
 
 Kernel filesystems (`/sys`, `/sys/fs`, `/proc/sys`) are usually not namespaced and they expose all the information to the container. Let's take an example of btrfs:
@@ -54,11 +56,12 @@ c73ddac2c88d:/ # cat /sys/fs/btrfs/daa01c76-306f-4f1b-a0cc-a31e557be908/devices/
 
 There are most likely more cases like that, related to other kernel subsystems. Which proves that to achieve security, it's better to whilelist a set of directories which we're comfortable with mounting to containers, rather to rely only on namespaces.
 
-## Devices
-
-## Root access
-
 ## Summary
+
+The most of potential (known here) attack vectors are due to the fact, that:
+
+* not everything is namespaced
+* container runtimes, Kubernetes (without Pod Security Policies) allow to mount literally everything from the host, for everyone
 
 # Already existing audit control solutions
 
@@ -68,16 +71,13 @@ There are most likely more cases like that, related to other kernel subsystems. 
 
 ### Pros
 
-* There is already Kubernetes integration (in alpha state)
+* There is already Kubernetes integration (in alpha state) - it allows to load policies by `container.apparmor.security.beta.kubernetes.io/<container_name>` annotation, there is also a PoC of loading policies to nodes
 * Trusted by Ubuntu and (open)SUSE users
 
 ### Cons
 
 * Policies defined through a flat configuration file, by root
-
-### What would have to be improved (to be useful for enclave)
-
-
+* No unprivileged policies
 
 ## SELinux
 
@@ -86,21 +86,20 @@ There are most likely more cases like that, related to other kernel subsystems. 
 ### Pros
 
 * Audit and MAC
-* Addresses many attack vectors
-  * Access to the host rootfs
+* Restricts mounting from the filesystem (which helps with the most of mentioned attack vectors)
+* Kubernetes can [set SELinux labels to containers](https://kubernetes.io/docs/tasks/configure-pod-container/security-context/#assign-selinux-labels-to-a-container)
 * Trusted by Red Hat and Fedora users
 
 ### Cons
 
-* Policies are enabled, disabled, managed by root
-
-### What would have to be improved (to be useful for enclave)
+* Policies are enabled, disabled, managed by root, no unprivileged policies
+* Considered to be difficult to use
 
 ## KRSI (Kernel runtime security instrumentation)
 
 ### Overview
 
-KRSI's goal is to provide a unified API to flexibly configure auditing and (mitigation based on the audited data). It allows to write BPF programs attached to LSM hooks.
+KRSI's goal is to provide a unified API to flexibly configure auditing and (mitigation based on the audited data). It allows to write BPF programs attached to LSM hooks. The full list of LSM hooks can be looked up [in the kernel headers](https://github.com/torvalds/linux/blob/master/include/linux/lsm_hooks.h).
 
 ### Pros
 
@@ -109,7 +108,7 @@ KRSI's goal is to provide a unified API to flexibly configure auditing and (miti
 ### Cons
 
 * LSM hooks are not a stable API/API. Although KRSI might put some pressure on LSM developers to keep them stable, there is no promise. LSM hooks also might depend on kernel version.
-* https://lore.kernel.org/lkml/813cedde-8ed7-2d3b-883d-909efa978d41@digikod.net/
+* No unprivileged policies.
 
 ## Landlock
 
@@ -143,7 +142,7 @@ The following points are outdated:
 * it's only DAC, it's focused only on defining the sandbox by the user running the process
   * it doesn't allow to restrict that user's decisions
   * it doesn't handle MAC or audit
-  * it doesn't handle system-wide policies
+  * it doesn't handle system-wide policies (unless systemd adpots it somehow)
 
 ### What would have to be improved (to be useful for enclave)
 
