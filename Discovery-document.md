@@ -8,7 +8,7 @@ The goal of enclave is to provide an access control security mechanism for secur
   * it's designed for containers (non-containerized applications are not the area of interest)
   * it can be managed through Kubernetes
 * runtime-agnostic - it should not depend on the particular container runtime (containerd, cri-o, docker, podman)
-* (at least partially) unprivileged - should allow to harden rootless containers without root privileges, users running rootless containers should be able to secure them themselves
+* (at least partially) unprivileged - should allow to harden rootless containers without root privileges, users running rootless containers should be able to define their own rules for their containers/applications
 * Linux distribution-agnostic - it should not depend on any specific Linux distribution, should be easy to install and use on any distribution
 * can be modified on demand, possibly from the point of view of Kubernetes operator through Kubernetes API
 
@@ -87,11 +87,12 @@ KRSI's goal is to provide a unified API to flexibly configure auditing and (miti
 
 ### Pros
 
+* Focused on audit and MAC, on system-wide event analysis
+
 ### Cons
 
+* LSM hooks are not a stable API/API. Although KRSI might put some pressure on LSM developers to keep them stable, there is no promise. LSM hooks also might depend on kernel version.
 * https://lore.kernel.org/lkml/813cedde-8ed7-2d3b-883d-909efa978d41@digikod.net/
-
-It exposes LSM hooks directly to the userspace.
 
 ## Landlock
 
@@ -156,4 +157,4 @@ That would leverage only unprivileged DAC.
 
 ## Audit & MAC daemon
 
-To leverage powers of KRSI focused on the system-wide audit and MAC, we could create the *enclave-agent* daemon. That daemon could expose an API for system operators wanting to define node-wide or even cluster-wide policies.
+To leverage powers of KRSI focused on the system-wide audit and MAC, we could create the *enclave-agent* daemon. That daemon could expose an API for system operators wanting to define node-wide (or even Kubernetes cluster-wide) policies.
