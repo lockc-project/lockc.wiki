@@ -187,3 +187,7 @@ Due to containerd limitation of not supporting OCI hooks, the way of providing L
 ## Audit & MAC daemon
 
 To leverage powers of KRSI focused on the system-wide audit and MAC, we could create the *enclave-agent* daemon. That daemon could expose an API for system operators wanting to define node-wide (or even Kubernetes cluster-wide) policies.
+
+# Problems to think about
+
+## Containers which have to do more than the others
