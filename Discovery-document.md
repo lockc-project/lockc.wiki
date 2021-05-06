@@ -193,12 +193,6 @@ Due to containerd limitation of not supporting OCI hooks, the way of providing L
 
 To leverage powers of KRSI focused on the system-wide audit and MAC, we could create the *enclave-agent* daemon. That daemon could expose an API for system operators wanting to define node-wide (or even Kubernetes cluster-wide) policies.
 
-# Problems to think about
-
-## Containers which have to do more than the others
-
-There will be always containers which that are the part of "infra", which have to be privileged and do often "nasty" things directly on the host. How do we differentiate then from the rest?
-
 # TODO
 
 * Figure out what LSM hooks we are interested in, what LSM hooks are triggered by events related to containers, namespaces, cgroups
