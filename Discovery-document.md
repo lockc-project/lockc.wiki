@@ -161,6 +161,29 @@ Landlock is good for unprivileged DAC - defining some basic rules before running
 * Do and how much we care about MAC, audit and **detecting** new potential threats in comparison to simple DAC (our assumptions what's secure)?
 * Are there any particular SELinux features I missed and are needed?
 
+# Kubernetes and audit/security
+
+Currently, Kubernetes provides [Pod Security Policies](https://kubernetes.io/docs/concepts/policy/pod-security-policy/) which are being deprecated due to being too complex and inconsistent.
+
+There is a proposal for replacement, which for today could be summarized with the following points:
+
+* there will be 3 types of control:
+  * enforce
+    * `pod-security.kubernetes.io/enforce: <policy level>`
+    * `pod-security.kubernetes.io/enforce-version: <policy version>`
+  * audit
+    * `pod-security.kubernetes.io/audit: <policy level>`
+    * `pod-security.kubernetes.io/audit-version: <policy version>`
+  * warn
+    * `pod-security.kubernetes.io/warn: <policy level>`
+    * `pod-security.kubernetes.io/warn-version: <policy version>`
+* there will be 3 policy levels:
+  * `privileged`
+  * `baseline`
+  * `restricted`
+
+The idea would be to stick to exactly those levels (and to whatever Kubernetes community decides to go with).
+
 # Design of enclave
 
 Enclave is supposed to be a set of tools for hardening containers.
