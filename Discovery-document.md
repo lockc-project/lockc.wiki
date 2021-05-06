@@ -165,7 +165,7 @@ Landlock is good for unprivileged DAC - defining some basic rules before running
 
 Currently, Kubernetes provides [Pod Security Policies](https://kubernetes.io/docs/concepts/policy/pod-security-policy/) which are being deprecated due to being too complex and inconsistent.
 
-There is [a proposal for replacement](https://github.com/kubernetes/enhancements/pull/2582), which for today could be summarized with the following points:
+There is [a proposal of 3-tier policies](https://github.com/kubernetes/enhancements/pull/2582) with [a design document](https://docs.google.com/document/d/1dpfDF3Dk4HhbQe74AyCpzUYMjp4ZhiEgGXSMpVWLlqQ), which for today could be summarized with the following points:
 
 * there will be 3 types of control:
   * enforce
