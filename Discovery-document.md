@@ -2,7 +2,7 @@ This is the general discovery/research document describing the problem that this
 
 # Problem (cloud-native access control)
 
-The goal of enclave is to provide an access control security mechanism for securing container workloads while meeting the following requirements:
+The goal of enclave is to provide an access control security mechanism for securing **container workloads** on **container runtime** while meeting the following requirements:
 
 * cloud native - which means that:
   * it's designed for containers (non-containerized applications are not the area of interest)
