@@ -2,6 +2,12 @@ This is the general discovery/research document describing the problem that this
 
 # Problem (cloud-native access control)
 
+Currently, **container runtimes** don't have any RBAC systems. Especially docker and containerd, where if you have an access to their UNIX socket, you can do pretty much everything.
+
+RBAC or access control in general are attempted on **cluster level**, in Kubernetes, in form of (now depretated) Pod Seucurity Policies or (yet to be designed) 3-tier policies - more about them later.
+
+So the high-level, cluster-level API is secure, but the runtimes which actually interact with the node and with the kernel are **not secure** as much as we would like to.
+
 The goal of enclave is to provide an access control security mechanism for securing **container workloads** on **container runtime** while meeting the following requirements:
 
 * cloud native - which means that:
@@ -10,7 +16,6 @@ The goal of enclave is to provide an access control security mechanism for secur
 * runtime-agnostic - it should not depend on the particular container runtime (containerd, cri-o, docker, podman)
 * (at least partially) unprivileged - should allow to harden rootless containers without root privileges, users running rootless containers should be able to define their own rules for their containers/applications
 * Linux distribution-agnostic - it should not depend on any specific Linux distribution, should be easy to install and use on any distribution
-* can be modified on demand, possibly from the point of view of Kubernetes operator through Kubernetes API, through pod annotations etc.
 
 # Container attack vectors
 
