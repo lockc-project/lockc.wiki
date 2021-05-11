@@ -68,6 +68,29 @@ The most of potential (known here) attack vectors are due to the fact, that:
 * not everything is namespaced
 * container runtimes, Kubernetes (without Pod Security Policies) allow to mount literally everything from the host, for everyone
 
+# Kubernetes and audit/security
+
+Currently, Kubernetes provides [Pod Security Policies](https://kubernetes.io/docs/concepts/policy/pod-security-policy/) which are being deprecated due to being too complex and inconsistent.
+
+There is [a proposal of 3-tier policies](https://github.com/kubernetes/enhancements/pull/2582) with [a design document](https://docs.google.com/document/d/1dpfDF3Dk4HhbQe74AyCpzUYMjp4ZhiEgGXSMpVWLlqQ), which for today could be summarized with the following points:
+
+* there will be 3 types of control:
+  * enforce
+    * `pod-security.kubernetes.io/enforce: <policy level>`
+    * `pod-security.kubernetes.io/enforce-version: <policy version>`
+  * audit
+    * `pod-security.kubernetes.io/audit: <policy level>`
+    * `pod-security.kubernetes.io/audit-version: <policy version>`
+  * warn
+    * `pod-security.kubernetes.io/warn: <policy level>`
+    * `pod-security.kubernetes.io/warn-version: <policy version>`
+* there will be 3 policy levels:
+  * `privileged`
+  * `baseline`
+  * `restricted`
+
+The idea would be to stick to exactly those levels (and to whatever Kubernetes community decides to go with). With an eventual option to add more policies defined by administrators.
+
 # Already existing audit control solutions
 
 ## AppArmor
@@ -155,71 +178,22 @@ The following points are outdated:
 
 # Which of technology above to use
 
-In my opinion we should try to leverage the two new LSM-related technologies - KRSI and Landlock. They seem to be kinda competitive, but in fact they cover different use cases.
+I'm leaning towards KRSI. It’s about eBPF programs. We could develop a daemonset controller responsible for loading those on each node. And even define policies as set of eBPF programs in one ELF *.o file.
 
-KRSI seems like a good solution for audit and MAC - global set of rules which ensure that users running applications on the given node are not doing anything malicious, general analysis what's happening in the system. Mostly against the cases which **user running a container didn't think about**.
-
-Landlock is good for unprivileged DAC - defining some basic rules before running container and optionally letting users to define per-application rules. Mostly against the cases which **user running a container is well aware of**.
+The only way of using Landlock would be wrapping runc with OCI hooks. We could rely only on information that kubelet passes to runtimes - very limited.
 
 # Questions (about how we want to do LSM/security)
 
 * Do and how much we care about MAC, audit and **detecting** new potential threats in comparison to simple DAC (our assumptions what's secure)?
 * Are there any particular SELinux features I missed and are needed?
 
-# Kubernetes and audit/security
-
-Currently, Kubernetes provides [Pod Security Policies](https://kubernetes.io/docs/concepts/policy/pod-security-policy/) which are being deprecated due to being too complex and inconsistent.
-
-There is [a proposal of 3-tier policies](https://github.com/kubernetes/enhancements/pull/2582) with [a design document](https://docs.google.com/document/d/1dpfDF3Dk4HhbQe74AyCpzUYMjp4ZhiEgGXSMpVWLlqQ), which for today could be summarized with the following points:
-
-* there will be 3 types of control:
-  * enforce
-    * `pod-security.kubernetes.io/enforce: <policy level>`
-    * `pod-security.kubernetes.io/enforce-version: <policy version>`
-  * audit
-    * `pod-security.kubernetes.io/audit: <policy level>`
-    * `pod-security.kubernetes.io/audit-version: <policy version>`
-  * warn
-    * `pod-security.kubernetes.io/warn: <policy level>`
-    * `pod-security.kubernetes.io/warn-version: <policy version>`
-* there will be 3 policy levels:
-  * `privileged`
-  * `baseline`
-  * `restricted`
-
-The idea would be to stick to exactly those levels (and to whatever Kubernetes community decides to go with).
-
 # Design of enclave
 
-Enclave is supposed to be a set of tools for hardening containers.
+Enclave would be a daemonset operator which would be responsible for:
 
-They would be split mostly in those two categories:
+* figuring out what 
+* managing policies (as set of eBPF programs)
 
-* unprivileged DAC
-* privileged audit and MAC
-
-## OCI hook
-
-OCI hooks allow to run programs which run before running the container (`prestart`) and after it stopped (`poststop`).
-
-That mechanism could be used to create the *enclave-oci-hook* program which uses Landlock to apply rules for the containerized processes:
-
-* basic pre-defined rules
-* rules defined by the user
-
-That would leverage only unprivileged DAC.
-
-### Cons
-
-* OCI hooks don't work with containerd.
-
-## runc wrapper
-
-Due to containerd limitation of not supporting OCI hooks, the way of providing Landlock-based DAC would be providing a runc wrapper.
-
-## Audit & MAC daemon
-
-To leverage powers of KRSI focused on the system-wide audit and MAC, we could create the *enclave-agent* daemon. That daemon could expose an API for system operators wanting to define node-wide (or even Kubernetes cluster-wide) policies.
 
 # TODO
 
